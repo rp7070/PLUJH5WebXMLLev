@@ -1,0 +1,708 @@
+{
+  "PLUJH5_orarend": {
+    "ora": [
+      {
+        "@id": "1",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "Multimédia rendszerek"
+        },
+        "helyszin": {
+          "@hol": "In/200"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-09-11"
+          },
+          "tol": {
+            "@mettol": "12:30"
+          },
+          "ig": {
+            "@meddig": "15:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Varga Attila Károly"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "2",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "Windows rendszergazda"
+        },
+        "helyszin": {
+          "@hol": "In/103"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-09-11"
+          },
+          "tol": {
+            "@mettol": "16:00"
+          },
+          "ig": {
+            "@meddig": "19:20"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Wagner György"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "3",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "Mesterséges intelligencia alapok"
+        },
+        "helyszin": {
+          "@hol": "OnLine"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-09-12"
+          },
+          "tol": {
+            "@mettol": "08:30"
+          },
+          "ig": {
+            "@meddig": "11:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Kunné Dr. Tamás Judit"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "4",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "Webes adatkezelő környezetek"
+        },
+        "helyszin": {
+          "@hol": "OnLine"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-09-12"
+          },
+          "tol": {
+            "@mettol": "12:20"
+          },
+          "ig": {
+            "@meddig": "15:40"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Bednarik László"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "5",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "Elektrotechnika-elektronika"
+        },
+        "helyszin": {
+          "@hol": "X"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-09-18"
+          },
+          "tol": {
+            "@mettol": "16:00"
+          },
+          "ig": {
+            "@meddig": "19:20"
+          }
+        },
+        "oktato": {
+          "@onev": "Szabó Norbert"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "6",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "UNIX rendszergazda"
+        },
+        "helyszin": {
+          "@hol": "A1/307"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-09-19"
+          },
+          "tol": {
+            "@mettol": "08:30"
+          },
+          "ig": {
+            "@meddig": "11:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Mileff Péter"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "7",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "Multimédia rendszerek"
+        },
+        "helyszin": {
+          "@hol": "In/200"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-09-19"
+          },
+          "tol": {
+            "@mettol": "12:20"
+          },
+          "ig": {
+            "@meddig": "15:40"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Varga Attila Károly"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "8",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "Elektrotechnika-elektronika"
+        },
+        "helyszin": {
+          "@hol": "X"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-09-25"
+          },
+          "tol": {
+            "@mettol": "16:00"
+          },
+          "ig": {
+            "@meddig": "19:20"
+          }
+        },
+        "oktato": {
+          "@onev": "Szabó Norbert"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "9",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "Mesterséges intelligencia alapok"
+        },
+        "helyszin": {
+          "@hol": "OnLine"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-09-26"
+          },
+          "tol": {
+            "@mettol": "08:30"
+          },
+          "ig": {
+            "@meddig": "11:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Kunné Dr. Tamás Judit"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "10",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "Windows rendszergazda"
+        },
+        "helyszin": {
+          "@hol": "In/103"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-10-02"
+          },
+          "tol": {
+            "@mettol": "16:00"
+          },
+          "ig": {
+            "@meddig": "19:20"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Wagner György"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "12",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "UNIX rendszergazda"
+        },
+        "helyszin": {
+          "@hol": "A1/319"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-10-10"
+          },
+          "tol": {
+            "@mettol": "08:30"
+          },
+          "ig": {
+            "@meddig": "11:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Mileff Péter"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "13",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "Webes adatkezelő környezetek"
+        },
+        "helyszin": {
+          "@hol": "OnLine"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-10-16"
+          },
+          "tol": {
+            "@mettol": "12:20"
+          },
+          "ig": {
+            "@meddig": "15:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Bednarik László"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "14",
+        "@tipus": "Gyakorlat",
+        "targy": {
+          "@tnev": "Mesterséges intelligencia alapok"
+        },
+        "helyszin": {
+          "@hol": "XXXIII"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-10-17"
+          },
+          "tol": {
+            "@mettol": "08:30"
+          },
+          "ig": {
+            "@meddig": "11:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Fazekas Levente"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "15",
+        "@tipus": "Gyakorlat",
+        "targy": {
+          "@tnev": "Windows rendszergazda"
+        },
+        "helyszin": {
+          "@hol": "In/101"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-10-17"
+          },
+          "tol": {
+            "@mettol": "12:20"
+          },
+          "ig": {
+            "@meddig": "15:40"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Wagner György"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "16",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "Elektrotechnika-elektronika"
+        },
+        "helyszin": {
+          "@hol": "X"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-10-24"
+          },
+          "tol": {
+            "@mettol": "12:20"
+          },
+          "ig": {
+            "@meddig": "15:40"
+          }
+        },
+        "oktato": {
+          "@onev": "Szabó Norbert"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "17",
+        "@tipus": "Elmélet",
+        "targy": {
+          "@tnev": "Mobil programozási alapok"
+        },
+        "helyszin": {
+          "@hol": "A1/307"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-10-31"
+          },
+          "tol": {
+            "@mettol": "08:30"
+          },
+          "ig": {
+            "@meddig": "15:10"
+          }
+        },
+        "oktato": {
+          "@onev": "Agárdi Anita"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "18",
+        "@tipus": "Gyakorlat",
+        "targy": {
+          "@tnev": "Webes adatkezelő környezetek"
+        },
+        "helyszin": {
+          "@hol": "OnLine"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-11-06"
+          },
+          "tol": {
+            "@mettol": "12:30"
+          },
+          "ig": {
+            "@meddig": "15:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Bednarik László"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "19",
+        "@tipus": "Gyakorlat",
+        "targy": {
+          "@tnev": "UNIX rendszergazda"
+        },
+        "helyszin": {
+          "@hol": "A1/204"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-11-07"
+          },
+          "tol": {
+            "@mettol": "08:30"
+          },
+          "ig": {
+            "@meddig": "11:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Mileff Péter"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "20",
+        "@tipus": "Gyakorlat",
+        "targy": {
+          "@tnev": "Windows rendszergazda"
+        },
+        "helyszin": {
+          "@hol": "In/101"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-11-07"
+          },
+          "tol": {
+            "@mettol": "12:20"
+          },
+          "ig": {
+            "@meddig": "15:40"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Wagner György"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "22",
+        "@tipus": "Gyakorlat",
+        "targy": {
+          "@tnev": "Mobil programozási alapok"
+        },
+        "helyszin": {
+          "@hol": "A1/202"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-11-14"
+          },
+          "tol": {
+            "@mettol": "08:30"
+          },
+          "ig": {
+            "@meddig": "15:10"
+          }
+        },
+        "oktato": {
+          "@onev": "Agárdi Anita"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "23",
+        "@tipus": "Gyakorlat",
+        "targy": {
+          "@tnev": "Multimédia rendszerek"
+        },
+        "helyszin": {
+          "@hol": "In/200"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-11-20"
+          },
+          "tol": {
+            "@mettol": "12:30"
+          },
+          "ig": {
+            "@meddig": "15:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Varga Attila Károly"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "24",
+        "@tipus": "Gyakorlat",
+        "targy": {
+          "@tnev": "Mesterséges intelligencia alapok"
+        },
+        "helyszin": {
+          "@hol": "XXXIII"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-11-21"
+          },
+          "tol": {
+            "@mettol": "08:30"
+          },
+          "ig": {
+            "@meddig": "11:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Fazekas Levente"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "25",
+        "@tipus": "Gyakorlat",
+        "targy": {
+          "@tnev": "Multimédia rendszerek"
+        },
+        "helyszin": {
+          "@hol": "In/200"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-11-27"
+          },
+          "tol": {
+            "@mettol": "12:30"
+          },
+          "ig": {
+            "@meddig": "15:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Varga Attila Károly"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "26",
+        "@tipus": "Gyakorlat",
+        "targy": {
+          "@tnev": "Elektrotechnika-elektronika"
+        },
+        "helyszin": {
+          "@hol": "X"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-11-28"
+          },
+          "tol": {
+            "@mettol": "08:30"
+          },
+          "ig": {
+            "@meddig": "11:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Szabó Norbert"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "27",
+        "@tipus": "Gyakorlat",
+        "targy": {
+          "@tnev": "UNIX rendszergazda"
+        },
+        "helyszin": {
+          "@hol": "A1/201"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-11-28"
+          },
+          "tol": {
+            "@mettol": "12:20"
+          },
+          "ig": {
+            "@meddig": "15:40"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Mileff Péter"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      },
+      {
+        "@id": "28",
+        "@tipus": "Gyakorlat",
+        "targy": {
+          "@tnev": "Webes adatkezelő környezetek"
+        },
+        "helyszin": {
+          "@hol": "OnLine"
+        },
+        "idopont": {
+          "nap": {
+            "@datum": "2026-12-04"
+          },
+          "tol": {
+            "@mettol": "12:30"
+          },
+          "ig": {
+            "@meddig": "15:50"
+          }
+        },
+        "oktato": {
+          "@onev": "Dr. Bednarik László"
+        },
+        "szak": {
+          "@sznev": "mérnökinformatikus"
+        }
+      }
+    ]
+  }
+}
