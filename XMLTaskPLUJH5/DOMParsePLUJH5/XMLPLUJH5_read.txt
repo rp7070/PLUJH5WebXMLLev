@@ -1,0 +1,147 @@
+Gyökérelem: PLUJH5_TravelAgent
+=========================================
+
+[ORDER]
+  Kód (OrId): OR01
+  Szállás kód (OR_AC): AC01
+  Számla kód (OR_IN): IN01
+  Munkatárs kód (OR_ST): ST01
+  Ügyfél kód (OR_CU): CU01
+  Szerződés napja: 2026-05-10
+  Utazás dátuma: 2026-07-15
+  Visszaút dátuma: 2026-07-22
+  Utasok száma: 2 fő
+  Ár: 450000 Ft
+-----------------------------------------
+[ORDER]
+  Kód (OrId): OR02
+  Szállás kód (OR_AC): AC02
+  Számla kód (OR_IN): IN02
+  Munkatárs kód (OR_ST): ST02
+  Ügyfél kód (OR_CU): CU02
+  Szerződés napja: 2026-06-01
+  Utazás dátuma: 2026-08-10
+  Visszaút dátuma: 2026-08-20
+  Utasok száma: 4 fő
+  Ár: 890000 Ft
+-----------------------------------------
+[ORDER]
+  Kód (OrId): OR03
+  Szállás kód (OR_AC): AC03
+  Számla kód (OR_IN): IN03
+  Munkatárs kód (OR_ST): ST03
+  Ügyfél kód (OR_CU): CU03
+  Szerződés napja: 2026-06-15
+  Utazás dátuma: 2026-09-05
+  Visszaút dátuma: 2026-09-12
+  Utasok száma: 1 fő
+  Ár: 280000 Ft
+-----------------------------------------
+[CUSTOMER]
+  Kód (CuId): CU01
+  Név: Nagy Péter
+  Cím: 1051 Budapest, Arany János utca 12.
+  Telefon: +36-30-123-4567
+  E-mail: nagy.peter@example.hu
+-----------------------------------------
+[CUSTOMER]
+  Kód (CuId): CU02
+  Név: Kovács Anna
+  Cím: 4024 Debrecen, Piac utca 45/B.
+  Telefon: +36-20-987-6543
+  E-mail: kovacs.anna@example.hu
+-----------------------------------------
+[CUSTOMER]
+  Kód (CuId): CU03
+  Név: Szabó Gábor
+  Cím: 6720 Szeged, Kárász utca 8.
+  Telefon: +36-70-555-1234
+  E-mail: szabo.gabor@example.hu
+-----------------------------------------
+[STAFF]
+  Kód (StId): ST01
+  Név: Tóth Eszter
+  Cím: 1117 Budapest, Fehérvári út 88.
+  Telefon: +36-30-111-2233
+  E-mail: toth.eszter@travelagent.hu
+-----------------------------------------
+[STAFF]
+  Kód (StId): ST02
+  Név: Horváth Bence
+  Cím: 2000 Szentendre, Duna korzó 14.
+  Telefon: +36-20-444-5566
+  E-mail: horvath.bence@travelagent.hu
+-----------------------------------------
+[STAFF]
+  Kód (StId): ST03
+  Név: Varga Júlia
+  Cím: 2500 Esztergom, Rákóczi tér 3.
+  Telefon: +36-70-777-8899
+  E-mail: varga.julia@travelagent.hu
+-----------------------------------------
+[INVOICE]
+  Kód (InId): IN01
+  Kiállítás dátuma: 2026-05-11
+  Fizetési mód: Átutalás
+  Végösszeg: 450000 Ft
+-----------------------------------------
+[INVOICE]
+  Kód (InId): IN02
+  Kiállítás dátuma: 2026-06-02
+  Fizetési mód: Bankkártya
+  Végösszeg: 890000 Ft
+-----------------------------------------
+[INVOICE]
+  Kód (InId): IN03
+  Kiállítás dátuma: 2026-06-16
+  Fizetési mód: Készpénz
+  Végösszeg: 280000 Ft
+-----------------------------------------
+[COUNTRY]
+  Kód (CoId): CO01
+  Név: Görögország
+  Pénznem: EUR
+  Oltás: Nincs kötelező oltás
+-----------------------------------------
+[COUNTRY]
+  Kód (CoId): CO02
+  Név: Egyiptom
+  Pénznem: EGP
+  Oltás: Hepatitis
+-----------------------------------------
+[COUNTRY]
+  Kód (CoId): CO03
+  Név: Olaszország
+  Pénznem: EUR
+  Oltás: Nincs kötelező oltás
+-----------------------------------------
+[ACCOMMODATION]
+  Kód (AcId): AC01
+  Ország kód (AC_CO): CO01
+  Név: Blue Sea Resort
+  Besorolás: 4 csillag
+  Cím: 85100 Rodosz, Akti Miaouli 24.
+  Telefon: +30-210-1234567
+  E-mail: info@bluesearesort.gr
+  Beszélt nyelvek: Görög, Angol, Német
+-----------------------------------------
+[ACCOMMODATION]
+  Kód (AcId): AC02
+  Ország kód (AC_CO): CO02
+  Név: Pyramids View Hotel
+  Besorolás: 5 csillag
+  Cím: 12556 Gíza, Al Haram 102.
+  Telefon: +20-2-33773222
+  E-mail: booking@pyramidsview.eg
+  Beszélt nyelvek: Arab, Angol, Francia
+-----------------------------------------
+[ACCOMMODATION]
+  Kód (AcId): AC03
+  Ország kód (AC_CO): CO03
+  Név: Bella Italia Apartments
+  Besorolás: 3 csillag
+  Cím: 00184 Róma, Via Cavour 56.
+  Telefon: +39-06-9876543
+  E-mail: contact@bellaitalia.it
+  Beszélt nyelvek: Olasz, Angol, Spanyol
+-----------------------------------------

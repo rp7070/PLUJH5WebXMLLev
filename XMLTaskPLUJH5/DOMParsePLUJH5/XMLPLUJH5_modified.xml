@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<PLUJH5_TravelAgent xmlns:xsi="http://w3.org" xsi:noNamespaceSchemaLocation="XMLSchemaPLUJH5.xsd">
+    <!-- ==================== RENDELÉSEK (Order) ==================== -->
+    <!-- 1. rendelés -->
+    <Order OR_AC="AC01" OR_CU="CU01" OR_IN="IN01" OR_ST="ST03" OrId="OR01">
+        <Contractday>2026-05-10</Contractday>
+        <TravelDate>2026-07-15</TravelDate>
+        <TravelBack>2026-07-22</TravelBack>
+        <TravellerNum>2</TravellerNum>
+        <Price>450000</Price>
+    </Order>
+    <!-- 2. rendelés -->
+    <Order OR_AC="AC02" OR_CU="CU02" OR_IN="IN02" OR_ST="ST03" OrId="OR02">
+        <Contractday>2026-06-01</Contractday>
+        <TravelDate>2026-08-10</TravelDate>
+        <TravelBack>2026-08-20</TravelBack>
+        <TravellerNum>4</TravellerNum>
+        <Price>890000</Price>
+    </Order>
+    <!-- 3. rendelés -->
+    <Order OR_AC="AC03" OR_CU="CU03" OR_IN="IN03" OR_ST="ST03" OrId="OR03">
+        <Contractday>2026-06-15</Contractday>
+        <TravelDate>2026-09-05</TravelDate>
+        <TravelBack>2026-09-12</TravelBack>
+        <TravellerNum>1</TravellerNum>
+        <Price>280000</Price>
+    </Order>
+    <!-- ==================== ÜGYFELEK (Customer) ==================== -->
+    <!-- 1. ügyfél -->
+    <Customer CuId="CU01">
+        <Name>Kovács Péter</Name>
+        <Address>
+            <Postcode>1051</Postcode>
+            <City>Budapest</City>
+            <Street>Arany János utca</Street>
+            <House_num>12</House_num>
+        </Address>
+        <Phone>+36-30-999-8877</Phone>
+        <Email>nagy.peter@example.hu</Email>
+    </Customer>
+    <!-- 2. ügyfél -->
+    <Customer CuId="CU02">
+        <Name>Kovács Anna</Name>
+        <Address>
+            <Postcode>4024</Postcode>
+            <City>Debrecen</City>
+            <Street>Piac utca</Street>
+            <House_num>45/B</House_num>
+        </Address>
+        <Phone>+36-20-987-6543</Phone>
+        <Email>kovacs.anna@example.hu</Email>
+    </Customer>
+    <!-- 3. ügyfél -->
+    <Customer CuId="CU03">
+        <Name>Szabó Gábor</Name>
+        <Address>
+            <Postcode>6720</Postcode>
+            <City>Szeged</City>
+            <Street>Kárász utca</Street>
+            <House_num>8</House_num>
+        </Address>
+        <Phone>+36-70-555-1234</Phone>
+        <Email>szabo.gabor@example.hu</Email>
+    </Customer>
+    <!-- ==================== MUNKATÁRSAK (Staff) ==================== -->
+    <!-- 1. munkatárs -->
+    <Staff StId="ST01">
+        <Name>Tóth Eszter</Name>
+        <Address>
+            <Postcode>1117</Postcode>
+            <City>Budapest</City>
+            <Street>Fehérvári út</Street>
+            <House_num>88</House_num>
+        </Address>
+        <Phone>+36-30-111-2233</Phone>
+        <Email>toth.eszter@travelagent.hu</Email>
+    </Staff>
+    <!-- 2. munkatárs -->
+    <Staff StId="ST02">
+        <Name>Horváth Bence</Name>
+        <Address>
+            <Postcode>2000</Postcode>
+            <City>Szentendre</City>
+            <Street>Duna korzó</Street>
+            <House_num>14</House_num>
+        </Address>
+        <Phone>+36-20-444-5566</Phone>
+        <Email>horvath.bence@travelagent.hu</Email>
+    </Staff>
+    <!-- 3. munkatárs -->
+    <Staff StId="ST03">
+        <Name>Varga Júlia</Name>
+        <Address>
+            <Postcode>2500</Postcode>
+            <City>Esztergom</City>
+            <Street>Rákóczi tér</Street>
+            <House_num>3</House_num>
+        </Address>
+        <Phone>+36-70-777-8899</Phone>
+        <Email>varga.julia@travelagent.hu</Email>
+    </Staff>
+    <!-- ==================== SZÁMLÁK (Invoice) ==================== -->
+    <!-- 1. számla -->
+    <!-- 2. számla -->
+    <Invoice InId="IN02">
+        <IssueDate>2026-06-02</IssueDate>
+        <PayMethod>Bankkártya</PayMethod>
+        <TotalAmount>890000</TotalAmount>
+    </Invoice>
+    <!-- 3. számla -->
+    <Invoice InId="IN03">
+        <IssueDate>2026-06-16</IssueDate>
+        <PayMethod>Készpénz</PayMethod>
+        <TotalAmount>280000</TotalAmount>
+    </Invoice>
+    <!-- ==================== ORSZÁGOK (Country) ==================== -->
+    <!-- 1. ország -->
+    <Country CoId="CO01">
+        <Name>Görögország</Name>
+        <Currency>EUR</Currency>
+        <Vaccination>Nincs kötelező oltás</Vaccination>
+    </Country>
+    <!-- 2. ország -->
+    <Country CoId="CO02">
+        <Name>Egyiptom</Name>
+        <Currency>EGP</Currency>
+        <Vaccination>Hepatitis</Vaccination>
+    </Country>
+    <!-- 3. ország -->
+    <Country CoId="CO03">
+        <Name>Olaszország</Name>
+        <Currency>EUR</Currency>
+        <Vaccination>Nincs kötelező oltás</Vaccination>
+    </Country>
+    <!-- SZÁLLÁSHELYEK (Accommodation többértékű Languages elemmel) -->
+    <!-- 1. szálláshely -->
+    <Accommodation AC_CO="CO01" AcId="AC01">
+        <Name>Blue Sea Resort</Name>
+        <Rating>4</Rating>
+        <Phone>+30-210-1234567</Phone>
+        <Address>
+            <Postcode>85100</Postcode>
+            <City>Rodosz</City>
+            <Street>Akti Miaouli</Street>
+            <House_num>24</House_num>
+        </Address>
+        <Email>info@bluesearesort.gr</Email>
+        <Languages>Görög</Languages>
+        <Languages>Angol</Languages>
+        <Languages>Német</Languages>
+        <Languages>Arab</Languages>
+    </Accommodation>
+    <!-- 2. szálláshely -->
+    <Accommodation AC_CO="CO02" AcId="AC02">
+        <Name>Pyramids View Hotel</Name>
+        <Rating>5</Rating>
+        <Phone>+20-2-33773222</Phone>
+        <Address>
+            <Postcode>12556</Postcode>
+            <City>Gíza</City>
+            <Street>Al Haram</Street>
+            <House_num>102</House_num>
+        </Address>
+        <Email>booking@pyramidsview.eg</Email>
+        <Languages>Arab</Languages>
+        <Languages>Angol</Languages>
+        <Languages>Francia</Languages>
+    </Accommodation>
+    <!-- 3. szálláshely -->
+    <Accommodation AC_CO="CO03" AcId="AC03">
+        <Name>Bella Italia Apartments</Name>
+        <Rating>3</Rating>
+        <Phone>+39-06-9876543</Phone>
+        <Address>
+            <Postcode>00184</Postcode>
+            <City>Róma</City>
+            <Street>Via Cavour</Street>
+            <House_num>56</House_num>
+        </Address>
+        <Email>contact@bellaitalia.it</Email>
+        <Languages>Olasz</Languages>
+        <Languages>Angol</Languages>
+        <Languages>Spanyol</Languages>
+    </Accommodation>
+</PLUJH5_TravelAgent>
