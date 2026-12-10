@@ -2,21 +2,18 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
     <!-- ====== SAJÁT EGYSZERŰ TÍPUSOK ====== -->
-
     <!-- E-mail cím formátum ellenőrzése -->
     <xs:simpleType name="EmailType">
         <xs:restriction base="xs:string">
             <xs:pattern value="[^@]+@[^\.]+\..+"/>
         </xs:restriction>
     </xs:simpleType>
-
     <!-- Telefonszám formátum ellenőrzése -->
     <xs:simpleType name="PhoneType">
         <xs:restriction base="xs:string">
             <xs:pattern value="\+[0-9\-\s]{7,20}"/>
         </xs:restriction>
     </xs:simpleType>
-
     <!-- Szálláshely értékelés (1-5 csillag) -->
     <xs:simpleType name="RatingType">
         <xs:restriction base="xs:integer">
@@ -24,14 +21,12 @@
             <xs:maxInclusive value="5"/>
         </xs:restriction>
     </xs:simpleType>
-
     <!-- Pénznem kód (3 nagybetű) -->
     <xs:simpleType name="CurrencyType">
         <xs:restriction base="xs:string">
             <xs:pattern value="[A-Z]{3}"/>
         </xs:restriction>
     </xs:simpleType>
-
     <!-- Fizetési mód felsorolás -->
     <xs:simpleType name="PayMethodType">
         <xs:restriction base="xs:string">
@@ -40,16 +35,13 @@
             <xs:enumeration value="Készpénz"/>
         </xs:restriction>
     </xs:simpleType>
-
     <!-- Pozitív összeg / létszám -->
     <xs:simpleType name="PositiveIntType">
         <xs:restriction base="xs:integer">
             <xs:minInclusive value="1"/>
         </xs:restriction>
     </xs:simpleType>
-
     <!-- ====== SAJÁT ÖSSZETETT TÍPUSOK ====== -->
-
     <!-- Újrahasznosítható Address (Cím) összetett típus -->
     <xs:complexType name="AddressType">
         <xs:sequence>
@@ -59,7 +51,6 @@
             <xs:element name="House_num" type="xs:string"/>
         </xs:sequence>
     </xs:complexType>
-
     <!-- Order (Rendelés) típus -->
     <xs:complexType name="OrderType">
         <xs:sequence>
@@ -75,7 +66,6 @@
         <xs:attribute name="OR_ST" type="xs:IDREF" use="required"/>
         <xs:attribute name="OR_CU" type="xs:IDREF" use="required"/>
     </xs:complexType>
-
     <!-- Customer (Ügyfél) típus -->
     <xs:complexType name="CustomerType">
         <xs:sequence>
@@ -86,7 +76,6 @@
         </xs:sequence>
         <xs:attribute name="CuId" type="xs:ID" use="required"/>
     </xs:complexType>
-
     <!-- Staff (Munkatárs) típus -->
     <xs:complexType name="StaffType">
         <xs:sequence>
@@ -97,7 +86,6 @@
         </xs:sequence>
         <xs:attribute name="StId" type="xs:ID" use="required"/>
     </xs:complexType>
-
     <!-- Invoice (Számla) típus -->
     <xs:complexType name="InvoiceType">
         <xs:sequence>
@@ -107,7 +95,6 @@
         </xs:sequence>
         <xs:attribute name="InId" type="xs:ID" use="required"/>
     </xs:complexType>
-
     <!-- Country (Ország) típus -->
     <xs:complexType name="CountryType">
         <xs:sequence>
@@ -117,7 +104,6 @@
         </xs:sequence>
         <xs:attribute name="CoId" type="xs:ID" use="required"/>
     </xs:complexType>
-
     <!-- Accommodation (Szálláshely) típus -->
     <xs:complexType name="AccommodationType">
         <xs:sequence>
@@ -131,9 +117,8 @@
         <xs:attribute name="AcId" type="xs:ID" use="required"/>
         <xs:attribute name="AC_CO" type="xs:IDREF" use="required"/>
     </xs:complexType>
-
     <!-- ====== GYÖKÉRELEM DEFINÍCIÓ ====== -->
-    <xs:element name="FLUJH5_TravelAgent">
+    <xs:element name="PLUJH5_TravelAgent">
         <xs:complexType>
             <xs:sequence>
                 <xs:element name="Order" type="OrderType" minOccurs="3" maxOccurs="unbounded"/>
@@ -145,5 +130,4 @@
             </xs:sequence>
         </xs:complexType>
     </xs:element>
-
 </xs:schema>
