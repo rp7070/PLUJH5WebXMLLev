@@ -35,13 +35,13 @@ public class DOMReadPLUJH5 {
                 Node node = orderList.item(i);
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
                     Element element = (Element) node;
-                    String block = "[ORDER]\n"
+                    String block = "[Rendelés]\n"
                         + "  Kód (OrId): " + element.getAttribute("OrId") + "\n"
                         + "  Szállás kód (OR_AC): " + element.getAttribute("OR_AC") + "\n"
                         + "  Számla kód (OR_IN): " + element.getAttribute("OR_IN") + "\n"
                         + "  Munkatárs kód (OR_ST): " + element.getAttribute("OR_ST") + "\n"
                         + "  Ügyfél kód (OR_CU): " + element.getAttribute("OR_CU") + "\n"
-                        + "  Szerződés napja: " + getChildValue("Contractday", element) + "\n"
+                        + "  Szerződés napja: " + getChildValue("ContractDay", element) + "\n"
                         + "  Utazás dátuma: " + getChildValue("TravelDate", element) + "\n"
                         + "  Visszaút dátuma: " + getChildValue("TravelBack", element) + "\n"
                         + "  Utasok száma: " + getChildValue("TravellerNum", element) + " fő\n"
@@ -59,7 +59,7 @@ public class DOMReadPLUJH5 {
                 Node node = customerList.item(i);
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
                     Element element = (Element) node;
-                    String block = "[CUSTOMER]\n"
+                    String block = "[Ügyfél]\n"
                         + "  Kód (CuId): " + element.getAttribute("CuId") + "\n"
                         + "  Név: " + getChildValue("Name", element) + "\n"
                         + "  Cím: " + getChildValue("Postcode", element) + " "
@@ -81,7 +81,7 @@ public class DOMReadPLUJH5 {
                 Node node = staffList.item(i);
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
                     Element element = (Element) node;
-                    String block = "[STAFF]\n"
+                    String block = "[Ügyintéző]\n"
                         + "  Kód (StId): " + element.getAttribute("StId") + "\n"
                         + "  Név: " + getChildValue("Name", element) + "\n"
                         + "  Cím: " + getChildValue("Postcode", element) + " "
@@ -96,6 +96,24 @@ public class DOMReadPLUJH5 {
                     writer.println(block);
                 }
             }
+            
+         // --- Manages feldolgozása ---
+            NodeList managesList = dom.getElementsByTagName("Manages");
+            for (int i = 0; i < managesList.getLength(); i++) {
+                Node node = managesList.item(i);
+                if (node.getNodeType() == Node.ELEMENT_NODE) {
+                    Element element = (Element) node;
+                    String block = "[Kapcsolattartás (Manages)]\n"
+                        + "  Munkatárs kód (MA_ST): " + element.getAttribute("MA_ST") + "\n"
+                        + "  Szállás kód (MA_AC): " + element.getAttribute("MA_AC") + "\n"
+                        + "  Kezdet dátuma: " + getChildValue("Since", element) + "\n"
+                        + "  Szerepkör: " + getChildValue("Role", element) + "\n"
+                        + "-----------------------------------------";
+                    
+                    System.out.println(block);
+                    writer.println(block);
+                }
+            }
 
             // --- Invoice feldolgozása ---
             NodeList invoiceList = dom.getElementsByTagName("Invoice");
@@ -103,7 +121,7 @@ public class DOMReadPLUJH5 {
                 Node node = invoiceList.item(i);
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
                     Element element = (Element) node;
-                    String block = "[INVOICE]\n"
+                    String block = "[Számla]\n"
                         + "  Kód (InId): " + element.getAttribute("InId") + "\n"
                         + "  Kiállítás dátuma: " + getChildValue("IssueDate", element) + "\n"
                         + "  Fizetési mód: " + getChildValue("PayMethod", element) + "\n"
@@ -121,7 +139,7 @@ public class DOMReadPLUJH5 {
                 Node node = countryList.item(i);
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
                     Element element = (Element) node;
-                    String block = "[COUNTRY]\n"
+                    String block = "[Ország]\n"
                         + "  Kód (CoId): " + element.getAttribute("CoId") + "\n"
                         + "  Név: " + getChildValue("Name", element) + "\n"
                         + "  Pénznem: " + getChildValue("Currency", element) + "\n"
@@ -150,7 +168,7 @@ public class DOMReadPLUJH5 {
                         }
                     }
 
-                    String block = "[ACCOMMODATION]\n"
+                    String block = "[Szállás]\n"
                         + "  Kód (AcId): " + element.getAttribute("AcId") + "\n"
                         + "  Ország kód (AC_CO): " + element.getAttribute("AC_CO") + "\n"
                         + "  Név: " + getChildValue("Name", element) + "\n"

@@ -64,7 +64,7 @@ public class DOMQueryPLUJH5 {
                 }
             }
 
-            // 3.) LEKÉRDEZÉS: Szálláshelyek (Accommodation), ahol beszélnek Németül vagy Spanyolul
+            // 3.) LEKÉRDEZÉS: Szálláshelyek (Accommodation), ahol beszélnek németül vagy spanyolul
             System.out.println("\n--- 3. LEKÉRDEZÉS: Német vagy spanyol nyelvtudással rendelkező szállások ---");
             NodeList accList = dom.getElementsByTagName("Accommodation");
             for (int i = 0; i < accList.getLength(); i++) {
@@ -76,7 +76,7 @@ public class DOMQueryPLUJH5 {
                     // Végigmegyünk az adott szállás többértékű Languages elemein
                     for (int j = 0; j < langList.getLength(); j++) {
                         String lang = langList.item(j).getTextContent();
-                        if ("Német".equals(lang) || "Spanyol".equals(lang)) {
+                        if ("német".equals(lang) || "spanyol".equals(lang)) {
                             System.out.println();
                             System.out.println("  Szállás kód (AcId): " + acc.getAttribute("AcId"));
                             System.out.println("  Név: " + getChildValue("Name", acc) + " (" + getChildValue("Rating", acc) + " csillag)");
@@ -88,16 +88,16 @@ public class DOMQueryPLUJH5 {
                 }
             }
 
-            // 4.) LEKÉRDEZÉS (Kapcsolt lekérdezés idegen kulcs alapján): Az "OR02" rendelés ügyfelének adatai
-            System.out.println("\n--- 4. LEKÉRDEZÉS: Az 'OR02' kódú rendeléshez tartozó ügyfél adatai ---");
+            // 4.) LEKÉRDEZÉS (Kapcsolt lekérdezés idegen kulcs alapján): Az "O2" rendelés ügyfelének adatai
+            System.out.println("\n--- 4. LEKÉRDEZÉS: Az 'o2' kódú rendeléshez tartozó ügyfél adatai ---");
             String keresettUgyfelKod = "";
 
-            // Először kikeresjük az OR02 rendelésből az OR_CU idegen kulcsot
+            // Először kikeresjük az o2 rendelésből az OR_CU idegen kulcsot
             for (int i = 0; i < orderList.getLength(); i++) {
                 Node node = orderList.item(i);
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
                     Element order = (Element) node;
-                    if ("OR02".equals(order.getAttribute("OrId"))) {
+                    if ("o2".equals(order.getAttribute("OrId"))) {
                         keresettUgyfelKod = order.getAttribute("OR_CU");
                         break;
                     }

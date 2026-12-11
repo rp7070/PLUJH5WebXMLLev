@@ -28,13 +28,13 @@ public class DOMModifyPLUJH5 {
             Document dom = db.parse(xmlFile);
             dom.getDocumentElement().normalize();
 
-            // 1.) Ügyfél módosítása (CuId="CU01" -> Name és Phone átírása)
+            // 1.) Ügyfél módosítása (CuId="c1" -> Name és Phone átírása)
             NodeList customerList = dom.getElementsByTagName("Customer");
             for (int i = 0; i < customerList.getLength(); i++) {
                 Node node = customerList.item(i);
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
                     Element customer = (Element) node;
-                    if ("CU01".equals(customer.getAttribute("CuId"))) {
+                    if ("c1".equals(customer.getAttribute("CuId"))) {
                         // Név módosítása
                         NodeList nameList = customer.getElementsByTagName("Name");
                         if (nameList.getLength() > 0) {
@@ -87,7 +87,7 @@ public class DOMModifyPLUJH5 {
                 Node node = accList.item(i);
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
                     Element acc = (Element) node;
-                    if ("AC01".equals(acc.getAttribute("AcId"))) {
+                    if ("a1".equals(acc.getAttribute("AcId"))) {
                         // Új <Languages> elem létrehozása a DOM dokumentumban
                         Element newLang = dom.createElement("Languages");
                         newLang.setTextContent("Arab");
