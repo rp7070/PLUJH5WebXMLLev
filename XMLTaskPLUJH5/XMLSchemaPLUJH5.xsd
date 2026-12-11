@@ -1,133 +1,224 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
-    <!-- ====== SAJÁT EGYSZERŰ TÍPUSOK ====== -->
-    <!-- E-mail cím formátum ellenőrzése -->
-    <xs:simpleType name="EmailType">
-        <xs:restriction base="xs:string">
-            <xs:pattern value="[^@]+@[^\.]+\..+"/>
-        </xs:restriction>
-    </xs:simpleType>
-    <!-- Telefonszám formátum ellenőrzése -->
-    <xs:simpleType name="PhoneType">
-        <xs:restriction base="xs:string">
-            <xs:pattern value="\+[0-9\-\s]{7,20}"/>
-        </xs:restriction>
-    </xs:simpleType>
-    <!-- Szálláshely értékelés (1-5 csillag) -->
-    <xs:simpleType name="RatingType">
-        <xs:restriction base="xs:integer">
-            <xs:minInclusive value="1"/>
-            <xs:maxInclusive value="5"/>
-        </xs:restriction>
-    </xs:simpleType>
-    <!-- Pénznem kód (3 nagybetű) -->
-    <xs:simpleType name="CurrencyType">
-        <xs:restriction base="xs:string">
-            <xs:pattern value="[A-Z]{3}"/>
-        </xs:restriction>
-    </xs:simpleType>
-    <!-- Fizetési mód felsorolás -->
-    <xs:simpleType name="PayMethodType">
-        <xs:restriction base="xs:string">
-            <xs:enumeration value="Átutalás"/>
-            <xs:enumeration value="Bankkártya"/>
-            <xs:enumeration value="Készpénz"/>
-        </xs:restriction>
-    </xs:simpleType>
-    <!-- Pozitív összeg / létszám -->
-    <xs:simpleType name="PositiveIntType">
-        <xs:restriction base="xs:integer">
-            <xs:minInclusive value="1"/>
-        </xs:restriction>
-    </xs:simpleType>
-    <!-- ====== SAJÁT ÖSSZETETT TÍPUSOK ====== -->
-    <!-- Újrahasznosítható Address (Cím) összetett típus -->
-    <xs:complexType name="AddressType">
-        <xs:sequence>
-            <xs:element name="Postcode" type="xs:string"/>
-            <xs:element name="City" type="xs:string"/>
-            <xs:element name="Street" type="xs:string"/>
-            <xs:element name="House_num" type="xs:string"/>
-        </xs:sequence>
-    </xs:complexType>
-    <!-- Order (Rendelés) típus -->
-    <xs:complexType name="OrderType">
-        <xs:sequence>
-            <xs:element name="Contractday" type="xs:date"/>
-            <xs:element name="TravelDate" type="xs:date"/>
-            <xs:element name="TravelBack" type="xs:date"/>
-            <xs:element name="TravellerNum" type="PositiveIntType"/>
-            <xs:element name="Price" type="PositiveIntType"/>
-        </xs:sequence>
-        <xs:attribute name="OrId" type="xs:ID" use="required"/>
-        <xs:attribute name="OR_AC" type="xs:IDREF" use="required"/>
-        <xs:attribute name="OR_IN" type="xs:IDREF" use="required"/>
-        <xs:attribute name="OR_ST" type="xs:IDREF" use="required"/>
-        <xs:attribute name="OR_CU" type="xs:IDREF" use="required"/>
-    </xs:complexType>
-    <!-- Customer (Ügyfél) típus -->
-    <xs:complexType name="CustomerType">
-        <xs:sequence>
-            <xs:element name="Name" type="xs:string"/>
-            <xs:element name="Address" type="AddressType"/>
-            <xs:element name="Phone" type="PhoneType"/>
-            <xs:element name="Email" type="EmailType"/>
-        </xs:sequence>
-        <xs:attribute name="CuId" type="xs:ID" use="required"/>
-    </xs:complexType>
-    <!-- Staff (Munkatárs) típus -->
-    <xs:complexType name="StaffType">
-        <xs:sequence>
-            <xs:element name="Name" type="xs:string"/>
-            <xs:element name="Address" type="AddressType"/>
-            <xs:element name="Phone" type="PhoneType"/>
-            <xs:element name="Email" type="EmailType"/>
-        </xs:sequence>
-        <xs:attribute name="StId" type="xs:ID" use="required"/>
-    </xs:complexType>
-    <!-- Invoice (Számla) típus -->
-    <xs:complexType name="InvoiceType">
-        <xs:sequence>
-            <xs:element name="IssueDate" type="xs:date"/>
-            <xs:element name="PayMethod" type="PayMethodType"/>
-            <xs:element name="TotalAmount" type="PositiveIntType"/>
-        </xs:sequence>
-        <xs:attribute name="InId" type="xs:ID" use="required"/>
-    </xs:complexType>
-    <!-- Country (Ország) típus -->
-    <xs:complexType name="CountryType">
-        <xs:sequence>
-            <xs:element name="Name" type="xs:string"/>
-            <xs:element name="Currency" type="CurrencyType"/>
-            <xs:element name="Vaccination" type="xs:string" minOccurs="1" maxOccurs="unbounded"/>
-        </xs:sequence>
-        <xs:attribute name="CoId" type="xs:ID" use="required"/>
-    </xs:complexType>
-    <!-- Accommodation (Szálláshely) típus -->
-    <xs:complexType name="AccommodationType">
-        <xs:sequence>
-            <xs:element name="Name" type="xs:string"/>
-            <xs:element name="Rating" type="RatingType"/>
-            <xs:element name="Phone" type="PhoneType"/>
-            <xs:element name="Address" type="AddressType"/>
-            <xs:element name="Email" type="EmailType"/>
-            <xs:element name="Languages" type="xs:string" minOccurs="1" maxOccurs="unbounded"/>
-        </xs:sequence>
-        <xs:attribute name="AcId" type="xs:ID" use="required"/>
-        <xs:attribute name="AC_CO" type="xs:IDREF" use="required"/>
-    </xs:complexType>
-    <!-- ====== GYÖKÉRELEM DEFINÍCIÓ ====== -->
-    <xs:element name="PLUJH5_TravelAgent">
-        <xs:complexType>
+  <!-- ==================== ÚJRAFELHASZNÁLHATÓ TÍPUSOK ==================== -->
+
+  <!-- Összetett Address típus (Customer, Staff, Accommodation) -->
+  <xs:complexType name="AddressType">
+    <xs:sequence>
+      <xs:element name="Postcode" type="xs:string"/>
+      <xs:element name="City" type="xs:string"/>
+      <xs:element name="Street" type="xs:string"/>
+      <xs:element name="House_num" type="xs:positiveInteger"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Egyedi megszorítások (Pénznem, Értékelés, E-mail) -->
+  <xs:simpleType name="CurrencyType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RatingType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="1.0"/>
+      <xs:maxInclusive value="5.0"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EmailType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[^@]+@[^\.]+\..+"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ==================== GYÖKÉRELEM ÉS EGYEDEK ==================== -->
+
+  <xs:element name="PLUJH5_TravelAgent">
+    <xs:complexType>
+      <xs:sequence>
+
+        <!-- 1. ORDER (min. 3 példány) -->
+        <xs:element name="Order" minOccurs="3" maxOccurs="unbounded">
+          <xs:complexType>
             <xs:sequence>
-                <xs:element name="Order" type="OrderType" minOccurs="3" maxOccurs="unbounded"/>
-                <xs:element name="Customer" type="CustomerType" minOccurs="3" maxOccurs="unbounded"/>
-                <xs:element name="Staff" type="StaffType" minOccurs="3" maxOccurs="unbounded"/>
-                <xs:element name="Invoice" type="InvoiceType" minOccurs="3" maxOccurs="unbounded"/>
-                <xs:element name="Country" type="CountryType" minOccurs="3" maxOccurs="unbounded"/>
-                <xs:element name="Accommodation" type="AccommodationType" minOccurs="3" maxOccurs="unbounded"/>
+              <xs:element name="ContractDay" type="xs:date"/>
+              <xs:element name="TravelDate" type="xs:date"/>
+              <xs:element name="TravelBack" type="xs:date"/>
+              <xs:element name="TravellerNum" type="xs:positiveInteger"/>
+              <xs:element name="Price" type="xs:decimal"/>
             </xs:sequence>
-        </xs:complexType>
-    </xs:element>
+            <xs:attribute name="OrId" type="xs:string" use="required"/>
+            <xs:attribute name="OR_CU" type="xs:string" use="required"/>
+            <xs:attribute name="OR_ST" type="xs:string" use="required"/>
+            <xs:attribute name="OR_AC" type="xs:string" use="required"/>
+            <xs:attribute name="OR_IN" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- 2. CUSTOMER (min. 3 példány) -->
+        <xs:element name="Customer" minOccurs="3" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Name" type="xs:string"/>
+              <xs:element name="Address" type="AddressType"/>
+              <xs:element name="Phone" type="xs:string"/>
+              <xs:element name="Email" type="EmailType"/>
+            </xs:sequence>
+            <xs:attribute name="CuId" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- 3. STAFF (min. 3 példány) -->
+        <xs:element name="Staff" minOccurs="3" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Name" type="xs:string"/>
+              <xs:element name="Address" type="AddressType"/>
+              <xs:element name="Phone" type="xs:string"/>
+              <xs:element name="Email" type="EmailType"/>
+            </xs:sequence>
+            <xs:attribute name="StId" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- 4. MANAGES N:M KAPCSOLAT (min. 3 példány) -->
+        <xs:element name="Manages" minOccurs="3" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Since" type="xs:date"/>
+              <xs:element name="Role" type="xs:string"/>
+            </xs:sequence>
+            <xs:attribute name="MA_ST" type="xs:string" use="required"/>
+            <xs:attribute name="MA_AC" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- 5. ACCOMMODATION (min. 3 példány) -->
+        <xs:element name="Accommodation" minOccurs="3" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Name" type="xs:string"/>
+              <xs:element name="Rating" type="RatingType"/>
+              <xs:element name="Phone" type="xs:string"/>
+              <xs:element name="Address" type="AddressType"/>
+              <xs:element name="Email" type="EmailType"/>
+              <xs:element name="Languages" type="xs:string" minOccurs="3" maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="AcId" type="xs:string" use="required"/>
+            <xs:attribute name="AC_CO" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- 6. COUNTRY (min. 3 példány) -->
+        <xs:element name="Country" minOccurs="3" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Name" type="xs:string"/>
+              <xs:element name="Currency" type="CurrencyType"/>
+              <xs:element name="Vaccination" type="xs:string"/>
+            </xs:sequence>
+            <xs:attribute name="CoId" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- 7. INVOICE (min. 3 példány) -->
+        <xs:element name="Invoice" minOccurs="3" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TotalAmount" type="xs:decimal"/>
+              <xs:element name="PayMethod" type="xs:string"/>
+              <xs:element name="IssueDate" type="xs:date"/>
+            </xs:sequence>
+            <xs:attribute name="InId" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:sequence>
+    </xs:complexType>
+
+    <!-- ==================== ELSŐDLEGES KULCSOK (xs:key) ==================== -->
+
+    <xs:key name="PK_Order">
+      <xs:selector xpath="Order"/>
+      <xs:field xpath="@OrId"/>
+    </xs:key>
+
+    <xs:key name="PK_Customer">
+      <xs:selector xpath="Customer"/>
+      <xs:field xpath="@CuId"/>
+    </xs:key>
+
+    <xs:key name="PK_Staff">
+      <xs:selector xpath="Staff"/>
+      <xs:field xpath="@StId"/>
+    </xs:key>
+
+    <xs:key name="PK_Accommodation">
+      <xs:selector xpath="Accommodation"/>
+      <xs:field xpath="@AcId"/>
+    </xs:key>
+
+    <xs:key name="PK_Country">
+      <xs:selector xpath="Country"/>
+      <xs:field xpath="@CoId"/>
+    </xs:key>
+
+    <xs:key name="PK_Invoice">
+      <xs:selector xpath="Invoice"/>
+      <xs:field xpath="@InId"/>
+    </xs:key>
+
+    <!-- Összetett elsődleges kulcs az N:M kapcsolathoz -->
+    <xs:key name="PK_Manages">
+      <xs:selector xpath="Manages"/>
+      <xs:field xpath="@MA_ST"/>
+      <xs:field xpath="@MA_AC"/>
+    </xs:key>
+
+    <!-- 1:1 kapcsolat biztosítása az Order és az Invoice között -->
+    <xs:unique name="UQ_Order_Invoice">
+      <xs:selector xpath="Order"/>
+      <xs:field xpath="@OR_IN"/>
+    </xs:unique>
+
+    <!-- ==================== IDEGEN KULCSOK (xs:keyref) ==================== -->
+
+    <xs:keyref name="FK_Order_Customer" refer="PK_Customer">
+      <xs:selector xpath="Order"/>
+      <xs:field xpath="@OR_CU"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_Order_Staff" refer="PK_Staff">
+      <xs:selector xpath="Order"/>
+      <xs:field xpath="@OR_ST"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_Order_Accommodation" refer="PK_Accommodation">
+      <xs:selector xpath="Order"/>
+      <xs:field xpath="@OR_AC"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_Order_Invoice" refer="PK_Invoice">
+      <xs:selector xpath="Order"/>
+      <xs:field xpath="@OR_IN"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_Manages_Staff" refer="PK_Staff">
+      <xs:selector xpath="Manages"/>
+      <xs:field xpath="@MA_ST"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_Manages_Accommodation" refer="PK_Accommodation">
+      <xs:selector xpath="Manages"/>
+      <xs:field xpath="@MA_AC"/>
+    </xs:keyref>
+
+    <xs:keyref name="FK_Accommodation_Country" refer="PK_Country">
+      <xs:selector xpath="Accommodation"/>
+      <xs:field xpath="@AC_CO"/>
+    </xs:keyref>
+
+  </xs:element>
 </xs:schema>

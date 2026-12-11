@@ -2,208 +2,234 @@
 <PLUJH5_TravelAgent xmlns:xsi="http://w3.org"
                     xsi:noNamespaceSchemaLocation="XMLSchemaPLUJH5.xsd">
 
-    <!-- ==================== RENDELÉSEK (Order) ==================== -->
-    <!-- 1. rendelés -->
-    <Order OrId="OR01" OR_AC="AC01" OR_IN="IN01" OR_ST="ST01" OR_CU="CU01">
-        <Contractday>2026-05-10</Contractday>
+    <!-- ==================== Rendelés ==================== -->
+
+    <!-- 1. foglalás -->
+    <Order OrId="o1" OR_CU="c1" OR_ST="s1" OR_AC="a1" OR_IN="i1">
+        <ContractDay>2026-05-10</ContractDay>
         <TravelDate>2026-07-15</TravelDate>
         <TravelBack>2026-07-22</TravelBack>
         <TravellerNum>2</TravellerNum>
         <Price>450000</Price>
     </Order>
 
-    <!-- 2. rendelés -->
-    <Order OrId="OR02" OR_AC="AC02" OR_IN="IN02" OR_ST="ST02" OR_CU="CU02">
-        <Contractday>2026-06-01</Contractday>
+    <!-- 2. foglalás -->
+    <Order OrId="o2" OR_CU="c2" OR_ST="s2" OR_AC="a2" OR_IN="i2">
+        <ContractDay>2026-06-02</ContractDay>
         <TravelDate>2026-08-10</TravelDate>
-        <TravelBack>2026-08-20</TravelBack>
+        <TravelBack>2026-08-15</TravelBack>
         <TravellerNum>4</TravellerNum>
-        <Price>890000</Price>
+        <Price>680000</Price>
     </Order>
 
-    <!-- 3. rendelés -->
-    <Order OrId="OR03" OR_AC="AC03" OR_IN="IN03" OR_ST="ST03" OR_CU="CU03">
-        <Contractday>2026-06-15</Contractday>
-        <TravelDate>2026-09-05</TravelDate>
-        <TravelBack>2026-09-12</TravelBack>
-        <TravellerNum>1</TravellerNum>
-        <Price>280000</Price>
+    <!-- 3. foglalás -->
+    <Order OrId="o3" OR_CU="c3" OR_ST="s3" OR_AC="a3" OR_IN="i3">
+        <ContractDay>2026-09-14</ContractDay>
+        <TravelDate>2026-12-27</TravelDate>
+        <TravelBack>2027-01-02</TravelBack>
+        <TravellerNum>2</TravellerNum>
+        <Price>520000</Price>
     </Order>
 
-    <!-- ==================== ÜGYFELEK (Customer) ==================== -->
+    <!-- =================== Ügyfél =================== -->
+
     <!-- 1. ügyfél -->
-    <Customer CuId="CU01">
+    <Customer CuId="c1">
+        <Name>Kovács Anna</Name>
+        <Address>
+            <Postcode>2500</Postcode>
+            <City>Esztergom</City>
+            <Street>Petőfi Sándor utca</Street>
+            <House_num>12</House_num>
+        </Address>
+        <Phone>+36301234567</Phone>
+        <Email>kovacs.anna@example.hu</Email>
+    </Customer>
+
+    <!-- 2. ügyfél -->
+    <Customer CuId="c2">
+        <Name>Szabó Eszter</Name>
+        <Address>
+            <Postcode>9021</Postcode>
+            <City>Győr</City>
+            <Street>Baross Gábor út</Street>
+            <House_num>24</House_num>
+        </Address>
+        <Phone>+36204567891</Phone>
+        <Email>szabo.eszter@example.hu</Email>
+    </Customer>
+
+    <!-- 3. ügyfél -->
+    <Customer CuId="c3">
+        <Name>Tóth Gábor</Name>
+        <Address>
+            <Postcode>4025</Postcode>
+            <City>Debrecen</City>
+            <Street>Piac utca</Street>
+            <House_num>48</House_num>
+        </Address>
+        <Phone>+36707891234</Phone>
+        <Email>toth.gabor@example.hu</Email>
+    </Customer>
+
+    <!-- ==================== Ügyintéző ==================== -->
+
+    <!-- 1. munkatárs -->
+    <Staff StId="s1">
         <Name>Nagy Péter</Name>
         <Address>
             <Postcode>1051</Postcode>
             <City>Budapest</City>
-            <Street>Arany János utca</Street>
-            <House_num>12</House_num>
+            <Street>Deák Ferenc utca</Street>
+            <House_num>5</House_num>
         </Address>
-        <Phone>+36-30-123-4567</Phone>
-        <Email>nagy.peter@example.hu</Email>
-    </Customer>
+        <Phone>+36209876543</Phone>
+        <Email>nagy.peter@travelagent.hu</Email>
+    </Staff>
 
-    <!-- 2. ügyfél -->
-    <Customer CuId="CU02">
-        <Name>Kovács Anna</Name>
-        <Address>
-            <Postcode>4024</Postcode>
-            <City>Debrecen</City>
-            <Street>Piac utca</Street>
-            <House_num>45/B</House_num>
-        </Address>
-        <Phone>+36-20-987-6543</Phone>
-        <Email>kovacs.anna@example.hu</Email>
-    </Customer>
-
-    <!-- 3. ügyfél -->
-    <Customer CuId="CU03">
-        <Name>Szabó Gábor</Name>
-        <Address>
-            <Postcode>6720</Postcode>
-            <City>Szeged</City>
-            <Street>Kárász utca</Street>
-            <House_num>8</House_num>
-        </Address>
-        <Phone>+36-70-555-1234</Phone>
-        <Email>szabo.gabor@example.hu</Email>
-    </Customer>
-
-    <!-- ==================== MUNKATÁRSAK (Staff) ==================== -->
-    <!-- 1. munkatárs -->
-    <Staff StId="ST01">
-        <Name>Tóth Eszter</Name>
+    <!-- 2. munkatárs -->
+    <Staff StId="s2">
+        <Name>Horváth Júlia</Name>
         <Address>
             <Postcode>1117</Postcode>
             <City>Budapest</City>
             <Street>Fehérvári út</Street>
             <House_num>88</House_num>
         </Address>
-        <Phone>+36-30-111-2233</Phone>
-        <Email>toth.eszter@travelagent.hu</Email>
-    </Staff>
-
-    <!-- 2. munkatárs -->
-    <Staff StId="ST02">
-        <Name>Horváth Bence</Name>
-        <Address>
-            <Postcode>2000</Postcode>
-            <City>Szentendre</City>
-            <Street>Duna korzó</Street>
-            <House_num>14</House_num>
-        </Address>
-        <Phone>+36-20-444-5566</Phone>
-        <Email>horvath.bence@travelagent.hu</Email>
+        <Phone>+36305554433</Phone>
+        <Email>horvath.julia@travelagent.hu</Email>
     </Staff>
 
     <!-- 3. munkatárs -->
-    <Staff StId="ST03">
-        <Name>Varga Júlia</Name>
+    <Staff StId="s3">
+        <Name>Varga Bence</Name>
         <Address>
-            <Postcode>2500</Postcode>
-            <City>Esztergom</City>
-            <Street>Rákóczi tér</Street>
-            <House_num>3</House_num>
+            <Postcode>6720</Postcode>
+            <City>Szeged</City>
+            <Street>Kárász utca</Street>
+            <House_num>10</House_num>
         </Address>
-        <Phone>+36-70-777-8899</Phone>
-        <Email>varga.julia@travelagent.hu</Email>
+        <Phone>+36702223344</Phone>
+        <Email>varga.bence@travelagent.hu</Email>
     </Staff>
 
-    <!-- ==================== SZÁMLÁK (Invoice) ==================== -->
-    <!-- 1. számla -->
-    <Invoice InId="IN01">
-        <IssueDate>2026-05-11</IssueDate>
-        <PayMethod>Átutalás</PayMethod>
-        <TotalAmount>450000</TotalAmount>
-    </Invoice>
+    <!-- ==================== MANAGES ==================== -->
 
-    <!-- 2. számla -->
-    <Invoice InId="IN02">
-        <IssueDate>2026-06-02</IssueDate>
-        <PayMethod>Bankkártya</PayMethod>
-        <TotalAmount>890000</TotalAmount>
-    </Invoice>
+    <!-- 1. kapcsolattartói hozzárendelés (Nagy Péter -> Hotel Adria Palace) -->
+    <Manages MA_ST="s1" MA_AC="a1">
+        <Since>2024-01-15</Since>
+        <Role>Key Account Manager</Role>
+    </Manages>
 
-    <!-- 3. számla -->
-    <Invoice InId="IN03">
-        <IssueDate>2026-06-16</IssueDate>
-        <PayMethod>Készpénz</PayMethod>
-        <TotalAmount>280000</TotalAmount>
-    </Invoice>
+    <!-- 2. kapcsolattartói hozzárendelés (Horváth Júlia -> Grand Hotel Roma) -->
+    <Manages MA_ST="s2" MA_AC="a2">
+        <Since>2023-06-01</Since>
+        <Role>Regional Coordinator</Role>
+    </Manages>
 
-    <!-- ==================== ORSZÁGOK (Country) ==================== -->
-    <!-- 1. ország -->
-    <Country CoId="CO01">
-        <Name>Görögország</Name>
-        <Currency>EUR</Currency>
-        <Vaccination>Nincs kötelező oltás</Vaccination>
-    </Country>
+    <!-- 3. kapcsolattartói hozzárendelés (Varga Bence -> Alpenblick Wellness Resort) -->
+    <Manages MA_ST="s3" MA_AC="a3">
+        <Since>2025-03-20</Since>
+        <Role>Partner Relations Specialist</Role>
+    </Manages>
 
-    <!-- 2. ország -->
-    <Country CoId="CO02">
-        <Name>Egyiptom</Name>
-        <Currency>EGP</Currency>
-        <Vaccination>Hepatitis</Vaccination>
-    </Country>
+    <!-- ==================== Szállás ==================== -->
 
-    <!-- 3. ország -->
-    <Country CoId="CO03">
-        <Name>Olaszország</Name>
-        <Currency>EUR</Currency>
-        <Vaccination>Nincs kötelező oltás</Vaccination>
-    </Country>
-
-    <!-- SZÁLLÁSHELYEK (Accommodation többértékű Languages elemmel) -->
     <!-- 1. szálláshely -->
-    <Accommodation AcId="AC01" AC_CO="CO01">
-        <Name>Blue Sea Resort</Name>
-        <Rating>4</Rating>
-        <Phone>+30-210-1234567</Phone>
+    <Accommodation AcId="a1" AC_CO="co1">
+        <Name>Hotel Adria Palace</Name>
+        <Rating>4.5</Rating>
+        <Phone>+38521123456</Phone>
         <Address>
-            <Postcode>85100</Postcode>
-            <City>Rodosz</City>
-            <Street>Akti Miaouli</Street>
-            <House_num>24</House_num>
+            <Postcode>21000</Postcode>
+            <City>Split</City>
+            <Street>Riva</Street>
+            <House_num>8</House_num>
         </Address>
-        <Email>info@bluesearesort.gr</Email>
-        <Languages>Görög</Languages>
-        <Languages>Angol</Languages>
-        <Languages>Német</Languages>
+        <Email>info@adriapalace.hr</Email>
+        <Languages>English</Languages>
+        <Languages>Croatian</Languages>
+        <Languages>German</Languages>
     </Accommodation>
 
     <!-- 2. szálláshely -->
-    <Accommodation AcId="AC02" AC_CO="CO02">
-        <Name>Pyramids View Hotel</Name>
-        <Rating>5</Rating>
-        <Phone>+20-2-33773222</Phone>
+    <Accommodation AcId="a2" AC_CO="co2">
+        <Name>Grand Hotel Roma</Name>
+        <Rating>4.8</Rating>
+        <Phone>+39069876543</Phone>
         <Address>
-            <Postcode>12556</Postcode>
-            <City>Gíza</City>
-            <Street>Al Haram</Street>
-            <House_num>102</House_num>
+            <Postcode>00184</Postcode>
+            <City>Rome</City>
+            <Street>Via Nazionale</Street>
+            <House_num>112</House_num>
         </Address>
-        <Email>booking@pyramidsview.eg</Email>
-        <Languages>Arab</Languages>
-        <Languages>Angol</Languages>
-        <Languages>Francia</Languages>
+        <Email>booking@grandhotelroma.it</Email>
+        <Languages>Italian</Languages>
+        <Languages>English</Languages>
+        <Languages>French</Languages>
     </Accommodation>
 
     <!-- 3. szálláshely -->
-    <Accommodation AcId="AC03" AC_CO="CO03">
-        <Name>Bella Italia Apartments</Name>
-        <Rating>3</Rating>
-        <Phone>+39-06-9876543</Phone>
+    <Accommodation AcId="a3" AC_CO="co3">
+        <Name>Alpenblick Wellness Resort</Name>
+        <Rating>4.7</Rating>
+        <Phone>+43654278901</Phone>
         <Address>
-            <Postcode>00184</Postcode>
-            <City>Róma</City>
-            <Street>Via Cavour</Street>
-            <House_num>56</House_num>
+            <Postcode>5700</Postcode>
+            <City>Zell am See</City>
+            <Street>Seegasse</Street>
+            <House_num>15</House_num>
         </Address>
-        <Email>contact@bellaitalia.it</Email>
-        <Languages>Olasz</Languages>
-        <Languages>Angol</Languages>
-        <Languages>Spanyol</Languages>
+        <Email>reception@alpenblick.at</Email>
+        <Languages>German</Languages>
+        <Languages>English</Languages>
+        <Languages>Hungarian</Languages>
     </Accommodation>
+
+    <!-- ==================== Ország ==================== -->
+
+    <!-- 1. ország -->
+    <Country CoId="co1">
+        <Name>Croatia</Name>
+        <Currency>EUR</Currency>
+        <Vaccination>None required</Vaccination>
+    </Country>
+
+    <!-- 2. ország -->
+    <Country CoId="co2">
+        <Name>Italy</Name>
+        <Currency>EUR</Currency>
+        <Vaccination>None required</Vaccination>
+    </Country>
+
+    <!-- 3. ország -->
+    <Country CoId="co3">
+        <Name>Austria</Name>
+        <Currency>EUR</Currency>
+        <Vaccination>TBE recommended</Vaccination>
+    </Country>
+
+    <!-- ==================== Számla ==================== -->
+
+    <!-- 1. számla (o1 foglaláshoz) -->
+    <Invoice InId="i1">
+        <TotalAmount>450000</TotalAmount>
+        <PayMethod>Bank Transfer</PayMethod>
+        <IssueDate>2026-05-11</IssueDate>
+    </Invoice>
+
+    <!-- 2. számla (o2 foglaláshoz) -->
+    <Invoice InId="i2">
+        <TotalAmount>680000</TotalAmount>
+        <PayMethod>Credit Card</PayMethod>
+        <IssueDate>2026-06-03</IssueDate>
+    </Invoice>
+
+    <!-- 3. számla (o3 foglaláshoz) -->
+    <Invoice InId="i3">
+        <TotalAmount>520000</TotalAmount>
+        <PayMethod>Cash</PayMethod>
+        <IssueDate>2026-09-15</IssueDate>
+    </Invoice>
 
 </PLUJH5_TravelAgent>
